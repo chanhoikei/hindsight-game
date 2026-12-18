@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hindsight: Worlds Unearthed has moved</title><meta name="robots" content="noindex">
+<link rel="canonical" href="https://play-hindsight.com/">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1C2740;color:#F3EEE0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px;box-sizing:border-box}
+main{max-width:440px}h1{font-family:Georgia,serif;font-size:34px;margin:0 0 12px}
+a.btn{display:block;text-align:center;background:#E3C36B;color:#1C2740;font-weight:700;text-decoration:none;padding:15px;border-radius:14px;margin:22px 0 12px}
+p.fine{font-size:14px;color:#B9BCC6}
+</style></head><body><main id="m"><h1>We’ve moved</h1><p>Hindsight: Worlds Unearthed now lives at <b>play-hindsight.com</b>.</p><a class="btn" id="go" href="https://play-hindsight.com/">Go to play-hindsight.com</a></main>
+<script>
+/* Old address of the game. Progress saved here belongs to this address, so read it and carry it to the new one. */
+(function(){var HOME='https://play-hindsight.com/',q=location.search,raw=null,s=null;
+try{raw=localStorage.getItem('hindsight.v1');s=raw&&JSON.parse(raw)}catch(e){}
+var played=s&&typeof s==='object'&&((s.games||0)>0||Object.keys(s.q||{}).length>0);
+if(!played){location.replace(HOME+q);return}
+document.getElementById('m').innerHTML='<h1>We’ve moved</h1><p>Hindsight: Worlds Unearthed now lives at <b>play-hindsight.com</b>. Your progress comes with you: tap below, then confirm the restore on the new site.</p><a class="btn" id="go" href="'+HOME+q+'">Continue at play-hindsight.com</a><p class="fine">Please bookmark the new address.</p>';
+function b64u(b){var x='',a=new Uint8Array(b);for(var i=0;i<a.length;i+=8192)x+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function set(c){document.getElementById('go').href=HOME+q+'#restore='+c}
+if(window.CompressionStream){new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().then(function(b){set('HS1.'+b64u(b))}).catch(function(){set('HS0.'+b64u(new TextEncoder().encode(raw)))})}
+else set('HS0.'+b64u(new TextEncoder().encode(raw)));
+})();
+</script></body></html>
